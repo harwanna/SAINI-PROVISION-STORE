@@ -1,0 +1,62 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAINI PROVISION STORE</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f5f7f4;color:#222}
+header{background:#176b3a;color:white;padding:22px 15px;text-align:center}
+header h1{margin:0;font-size:27px}
+header p{margin:8px 0 0}
+nav{background:white;padding:14px;text-align:center}
+nav a{color:#176b3a;text-decoration:none;margin:10px;font-weight:bold}
+.hero{padding:40px 20px;text-align:center;background:#e2f3e7}
+.hero h2{font-size:29px;color:#176b3a}
+.hero button{background:#176b3a;color:white;border:0;padding:13px 25px;border-radius:8px;font-size:16px}
+.section{padding:25px 15px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.item{background:white;padding:25px 10px;border-radius:12px;box-shadow:0 2px 8px #ddd}
+.item h3{margin:8px}
+footer{background:#176b3a;color:white;text-align:center;padding:22px}
+</style>
+</head>
+<body>
+<header>
+<h1>SAINI PROVISION STORE</h1>
+<p>Your Trusted Neighbourhood Grocery Store</p>
+</header>
+<nav>
+<a href="#home">Home</a>
+<a href="#products">Products</a>
+<a href="#delivery">Delivery</a>
+</nav>
+<section class="hero" id="home">
+<h2>Welcome to Saini Provision Store!</h2>
+<p>Your daily needs, delivered to your doorstep.</p>
+<button onclick="document.getElementById('products').scrollIntoView()">Explore Store</button>
+</section>
+<section class="section" id="products">
+<h2>Our Categories</h2>
+<div class="grid">
+<div class="item"><h3>🌾 Grocery</h3><p>Daily essentials</p></div>
+<div class="item"><h3>🥛 Dairy</h3><p>Milk and dairy products</p></div>
+<div class="item"><h3>🍪 Snacks</h3><p>Snacks and biscuits</p></div>
+<div class="item"><h3>🧴 Household</h3><p>Home essentials</p></div>
+</div>
+</section>
+<section class="section" id="delivery">
+<h2>Home Delivery</h2>
+<p>Location: Uttari Muraintola, In Front of Power House, Fatehpur, UP - 212601</p>
+<p>Delivery within 2 km available.</p>
+<p>Beyond 2 km: ₹10 per extra km.</p>
+</section>
+<footer>
+<h3>SAINI PROVISION STORE</h3>
+<p>Thank you for shopping with us!</p>
+</footer>
+</body>
+</html>
+  
