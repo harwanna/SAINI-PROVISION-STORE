@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#14532d"><meta name="color-scheme" content="light">
+<title>SAINI PROVISION STORE</title>
+<style>
+:root{color-scheme:light;--g:#14532d;--g2:#166534;--cream:#f7f8f2;--ink:#17251b;--muted:#68746b;--line:#e2e9df;--red:#b42318;--gold:#fff7df}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--g);color:white;padding:15px max(16px,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
+.brand{font-weight:900;font-size:19px}.sub{font-size:11px;opacity:.88;margin-top:3px}nav{display:flex;gap:7px;flex-wrap:wrap}
+button,.btn{border:0;border-radius:10px;padding:10px 13px;background:var(--g2);color:white;font-weight:750;cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}
+nav button{background:#ffffff20;border:1px solid #ffffff40}button.secondary{background:#eaf1e8;color:var(--g)}button.danger{background:#fff0ee;color:var(--red)}button.light{background:white;color:var(--g);border:1px solid var(--line)}
+main{max-width:1100px;margin:20px auto;padding:0 15px}.hero{background:linear-gradient(120deg,#e2efdf,#f1f5e9);border-radius:18px;padding:22px;margin-bottom:16px}.hero h1{margin:7px 0;font-size:26px}.muted{color:var(--muted)}.pill{display:inline-block;border-radius:30px;padding:4px 9px;background:#edf4eb;color:var(--g);font-size:11px;font-weight:800}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin:14px 0}.toolbar input{flex:1;min-width:170px}
+input,select,textarea{padding:11px;border:1px solid var(--line);border-radius:10px;background:white;font:inherit;width:100%;min-width:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px}.card,.panel{background:white;border:1px solid var(--line);border-radius:15px;padding:13px}.emoji{font-size:35px;background:#f0f5ee;border-radius:12px;height:75px;display:grid;place-items:center}.card h3{margin:9px 0 3px;font-size:15px}.price{font-weight:900;color:var(--g);font-size:18px}.small{font-size:12px}.row{display:flex;align-items:center;justify-content:space-between;gap:9px}.row.wrap{flex-wrap:wrap}.card-actions{display:flex;gap:6px;align-items:center;margin-top:10px}.qty{width:80px;padding:9px}.panel h2{margin:0 0 12px;font-size:20px}.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px;margin:10px 0}.fields label{display:block;font-size:12px;font-weight:750;color:var(--muted);margin-bottom:4px}
+section{margin:18px 0}.hidden{display:none!important}.notice{padding:11px;background:var(--gold);border-radius:10px;margin:11px 0;font-size:13px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:12px}.tabs button.active{background:var(--g)}.line{padding:11px 0;border-bottom:1px solid var(--line)}.total{font-size:21px;font-weight:900}.empty{text-align:center;padding:24px;color:var(--muted)}footer{text-align:center;padding:25px;color:var(--muted);font-size:12px}
+@media(max-width:550px){header{padding:12px}main{margin:14px auto}.hero{padding:17px}.hero h1{font-size:22px}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card{padding:9px}.card button{padding:9px 10px}nav{width:100%}nav button{flex:1}}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="brand">🛒 SAINI PROVISION STORE</div><div class="sub">Uttari Muraintola, Power House ke saamne, Fatehpur, UP 212601</div></div>
+ <nav><button onclick="showPage('shop')">Store</button><button onclick="showPage('cart')">Cart (<span id="cartCount">0</span>)</button><button onclick="showPage('admin')">Admin</button></nav>
+</header>
+<main>
+<div id="shopPage">
+ <div class="hero"><span class="pill">GROCERY • DAILY NEEDS</span><h1>Har Ghar Ki Dukaan 🏠</h1><div class="muted">Ghar baithe rozmarra ka samaan mangwayein.</div></div>
+ <div class="toolbar"><input id="search" placeholder="Samaan search karein..." oninput="renderProducts()"><select id="category" onchange="renderProducts()" style="max-width:190px"><option>All Categories</option><option>Atta & Besan</option><option>Snacks</option><option>Dairy</option><option>Ice Cream</option><option>Daily Needs</option></select></div>
+ <div class="grid" id="products"></div>
+</div>
+<div id="cartPage" class="hidden">
+ <div class="panel"><h2>🛒 Aapka Cart</h2><div id="cartItems"></div>
+  <div class="fields"><div><label>Customer name</label><input id="custName" placeholder="Aapka naam"></div><div><label>Mobile number</label><input id="custPhone" placeholder="10-digit mobile" inputmode="numeric" maxlength="10"></div></div>
+  <div class="fields"><div><label>Delivery method</label><select id="delivery" onchange="renderCart()"><option value="delivery">Home delivery</option><option value="pickup">Store pickup (Free)</option></select></div><div><label>Delivery address</label><input id="custAddress" placeholder="House, gali, area"></div></div>
+  <div class="fields"><div><label>Payment method</label><select id="payment"><option>Cash on Delivery</option><option>UPI (payment store par confirm hoga)</option></select></div><div><label>Delivery distance (km)</label><input id="distance" type="number" min="0" step=".1" value="2" oninput="renderCart()"></div></div>
+  <div class="notice" id="deliveryInfo">Pehle 2 km delivery ₹10; uske baad har shuru hue extra km par ₹10.</div><div id="cartTotals"></div>
+  <div class="row wrap" style="margin-top:14px"><button class="light" onclick="showPage('shop')">← Shopping jaari rakhein</button><button id="placeBtn" onclick="placeOrder()">Place order</button></div>
+ </div>
+</div>
+<div id="adminPage" class="hidden">
+ <div class="hero"><h1>Admin Panel</h1><div class="muted">Orders, stock aur dukaan ki sales manage karein.</div></div>
+ <div id="adminLogin" class="panel"><h2>Admin Login</h2><div class="fields"><div><label>Admin email</label><input id="adminEmail" type="email" autocomplete="username" placeholder="Email"></div><div><label>Password</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Password"></div></div><button onclick="adminLogin()">Login</button><p id="loginMsg" class="small muted">Sirf authorized store admin login karein.</p></div>
+ <div id="adminWork" class="hidden">
+  <div class="row wrap"><span class="pill">Admin signed in</span><button class="secondary" onclick="adminLogout()">Logout</button></div>
+  <div class="tabs"><button class="active" onclick="adminTab('orders',this)">Orders</button><button onclick="adminTab('stock',this)">Stock</button><button onclick="adminTab('add',this)">Add Product</button><button onclick="adminTab('reports',this)">Reports</button></div>
+  <div id="adminOrders" class="panel"><h2>Online Orders</h2><div id="ordersList"></div></div>
+  <div id="adminStock" class="panel hidden"><h2>Stock & Outlet Sales</h2><div id="stockList"></div></div>
+  <div id="adminAdd" class="panel hidden"><h2>New Product</h2><div class="fields"><div><label>Product name</label><input id="newName" placeholder="e.g. Doodh 500ml"></div><div><label>Category</label><select id="newCat"><option>Daily Needs</option><option>Atta & Besan</option><option>Snacks</option><option>Dairy</option><option>Ice Cream</option></select></div><div><label>Price (₹)</label><input id="newPrice" type="number" min="0" step=".5"></div><div><label>Opening stock</label><input id="newStock" type="number" min="0"></div><div><label>Unit</label><select id="newUnit"><option>piece</option><option>kg</option><option>packet</option><option>litre</option></select></div><div><label>Emoji</label><input id="newEmoji" value="🛍️"></div></div><button onclick="addProduct()">Save Product</button></div>
+  <div id="adminReports" class="panel hidden"><h2>Sales Summary</h2><div id="reportData"></div></div>
+ </div>
+</div>
+</main>
+<footer>SAINI PROVISION STORE • Online order system</footer>
+
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script>
+const firebaseConfig={
+ apiKey:"AIzaSyAaPCUph3hgCRSmD0J7sUXLDtcvmKy0gys",
+ authDomain:"saini-provison-store-8b7fa.firebaseapp.com",
+ projectId:"saini-provison-store-8b7fa",
+ storageBucket:"saini-provison-store-8b7fa.firebasestorage.app",
+ messagingSenderId:"619863798099",
+ appId:"1:619863798099:web:1e937bd50854b4fdf3f1a6"
+};
+firebase.initializeApp(firebaseConfig);
+const auth=firebase.auth(),db=firebase.firestore();
+const ADMIN_UID="stNg4sHvWiZV3n3wSp7DKYAPAkl2";
+const starter=[
+{id:1,name:"Gehun Atta (Khula)",cat:"Atta & Besan",price:40,stock:20,unit:"kg",emoji:"🌾",weight:true},
+{id:2,name:"Besan (Khula)",cat:"Atta & Besan",price:90,stock:10,unit:"kg",emoji:"🟡",weight:true},
+{id:3,name:"Atta 5kg Pack",cat:"Atta & Besan",price:220,stock:12,unit:"packet",emoji:"🌾"},
+{id:4,name:"Chips ₹20",cat:"Snacks",price:20,stock:30,unit:"packet",emoji:"🥔"},
+{id:5,name:"Biscuit ₹5",cat:"Snacks",price:5,stock:50,unit:"packet",emoji:"🍪"},
+{id:6,name:"Milk 500ml",cat:"Dairy",price:30,stock:24,unit:"packet",emoji:"🥛"},
+{id:7,name:"Ice Cream Cup",cat:"Ice Cream",price:25,stock:15,unit:"piece",emoji:"🍦"},
+{id:8,name:"Namkeen",cat:"Snacks",price:10,stock:25,unit:"packet",emoji:"🥨"}
+];
+const el=id=>document.getElementById(id);
+let products=starter.slice(),cart={},orders=[],adminUser=null,productUnsub=null,orderUnsub=null;
+function safe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function showPage(page){['shop','cart','admin'].forEach(x=>el(x+'Page').classList.toggle('hidden',x!==page));if(page==='cart')renderCart();window.scrollTo(0,0)}
+function renderProducts(){let q=el('search').value.toLowerCase(),c=el('category').value;let list=products.filter(p=>(c==='All Categories'||p.cat===c)&&p.name.toLowerCase().includes(q));el('products').innerHTML=list.map(p=>`<article class="card"><div class="emoji">${safe(p.emoji||'🛍️')}</div><h3>${safe(p.name)}</h3><div class="price">₹${Number(p.price)}${p.weight?'/kg':''}</div><div class="small muted">${p.stock>0?'Available: '+p.stock+' '+safe(p.unit):'Sold Out'}</div><div class="card-actions">${p.weight?`<select class="qty" id="q${p.id}"><option value=".25">250g</option><option value=".5">500g</option><option value="1">1kg</option><option value="2">2kg</option></select>`:''}<button ${p.stock<=0?'disabled':''} onclick="addCart(${Number(p.id)})">Add</button></div></article>`).join('')||'<p class="empty">Product nahi mila.</p>'}
+function addCart(id){let p=products.find(x=>Number(x.id)===Number(id)),qty=p?.weight?Number(el('q'+id).value):1;if(!p||(cart[id]||0)+qty>p.stock)return alert('Itna stock available nahi hai.');cart[id]=(cart[id]||0)+qty;countCart();alert('Cart mein add ho gaya!')}
+function countCart(){el('cartCount').textContent=Object.values(cart).reduce((a,b)=>a+b,0)}
+function deliveryCharge(){let km=Math.max(0,Number(el('distance').value)||0);return km===0?0:km<=2?10:10+Math.ceil(km-2)*10}
+function renderCart(){let entries=Object.entries(cart).filter(([id])=>products.some(p=>p.id==id));el('cartItems').innerHTML=entries.map(([id,q])=>{let p=products.find(x=>x.id==id);return `<div class="line row"><div><b>${safe(p.name)}</b><div class="small muted">${q} ${p.weight?'kg':p.unit}</div></div><b>₹${(p.price*q).toFixed(2)}</b><button class="danger" onclick="removeCart(${id})">Remove</button></div>`}).join('')||'<p class="empty">Cart khaali hai.</p>';let subtotal=entries.reduce((s,[id,q])=>s+products.find(p=>p.id==id).price*q,0),pickup=el('delivery').value==='pickup',charge=pickup?0:deliveryCharge();el('distance').disabled=pickup;el('custAddress').disabled=pickup;el('deliveryInfo').textContent=pickup?'Store pickup free hai.':'Pehle 2 km ₹10; uske baad har shuru hue extra km par ₹10.';el('cartTotals').innerHTML=`<div class="row"><span>Products total</span><b>₹${subtotal.toFixed(2)}</b></div><div class="row"><span>Delivery charge</span><b>₹${charge}</b></div><hr><div class="row total"><span>Grand total</span><span>₹${(subtotal+charge).toFixed(2)}</span></div>`}
+function removeCart(id){delete cart[id];renderCart();countCart()}
+async function placeOrder(){
+ let entries=Object.entries(cart);if(!entries.length)return alert('Cart khaali hai.');
+ let name=el('custName').value.trim(),phone=el('custPhone').value.replace(/\D/g,''),method=el('delivery').value,address=el('custAddress').value.trim();
+ if(!name||phone.length!==10)return alert('Naam aur 10-digit mobile number bharein.');
+ if(method==='delivery'&&!address)return alert('Delivery address bharein.');
+ for(let [id,q] of entries){let p=products.find(x=>x.id==id);if(!p||p.stock<q)return alert('Stock update ho gaya hai. Cart dobara check karein.')}
+ let items=entries.map(([id,qty])=>{let p=products.find(x=>x.id==id);return {id:Number(id),name:p.name,price:Number(p.price),qty:Number(qty),unit:p.unit||'piece'}});
+ let subtotal=items.reduce((s,i)=>s+i.price*i.qty,0),charge=method==='pickup'?0:deliveryCharge();
+ let order={name,phone,address:method==='pickup'?'Store pickup':address,method,payment:el('payment').value,km:Number(el('distance').value)||0,charge,subtotal,total:subtotal+charge,items,status:'New',createdAt:Date.now(),date:new Date().toLocaleString('en-IN')};
+ el('placeBtn').disabled=true;
+ try{await db.collection('orders').add(order);cart={};countCart();alert('Order successfully place ho gaya! Dukaan ko order mil gaya.');showPage('shop')}
+ catch(e){console.error(e);alert('Order save nahi hua. Internet check karke dobara try karein. '+e.message)}
+ finally{el('placeBtn').disabled=false}
+}
+async function adminLogin(){let email=el('adminEmail').value.trim(),password=el('adminPassword').value;if(!email||!password)return el('loginMsg').textContent='Email aur password bharein.';try{await auth.signInWithEmailAndPassword(email,password)}catch(e){el('loginMsg').textContent='Login nahi hua: '+e.message}}
+async function adminLogout(){await auth.signOut()}
+auth.onAuthStateChanged(async user=>{
+ if(user&&user.uid===ADMIN_UID){adminUser=user;el('adminLogin').classList.add('hidden');el('adminWork').classList.remove('hidden');startAdminFeeds();await seedProductsIfNeeded()}
+ else{if(user)await auth.signOut();adminUser=null;stopAdminFeeds();el('adminLogin').classList.remove('hidden');el('adminWork').classList.add('hidden')}
+});
+function startAdminFeeds(){
+ if(orderUnsub)orderUnsub();orderUnsub=db.collection('orders').onSnapshot(s=>{orders=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));renderOrders();renderReports()},e=>console.error(e));
+}
+function stopAdminFeeds(){if(orderUnsub)orderUnsub();orderUnsub=null;if(productUnsub)productUnsub();productUnsub=null}
+async function seedProductsIfNeeded(){try{let snap=await db.collection('products').get();if(snap.empty){let batch=db.batch();starter.forEach(p=>batch.set(db.collection('products').doc(String(p.id)),p));await batch.commit()}if(productUnsub)productUnsub();productUnsub=db.collection('products').onSnapshot(s=>{products=s.docs.map(d=>d.data()).sort((a,b)=>Number(a.id)-Number(b.id));renderProducts();renderCart();renderStock()})}catch(e){alert('Products load nahi hue: '+e.message)}}
+function renderOrders(){if(!adminUser)return;el('ordersList').innerHTML=orders.map(o=>`<div class="line"><div class="row wrap"><b>Order • ${safe(o.name)}</b><span class="pill">${safe(o.status)}</span></div><div class="small muted">${safe(o.date||'')} • ${safe(o.phone)} • ${safe(o.method)} • ${safe(o.payment)}</div><div class="small">${(o.items||[]).map(i=>safe(i.name)+' × '+i.qty).join(', ')}</div><div class="row wrap"><b>₹${Number(o.total||0).toFixed(2)}</b>${o.status==='New'?`<span><button onclick="acceptOrder('${o.id}')">Accept</button> <button class="danger" onclick="rejectOrder('${o.id}')">Reject</button></span>`:''}</div></div>`).join('')||'<p class="empty">Abhi koi order nahi hai.</p>'}
+async function acceptOrder(id){try{await db.runTransaction(async tx=>{let orderRef=db.collection('orders').doc(id),os=await tx.get(orderRef);if(!os.exists||os.data().status!=='New')throw new Error('Order status badal chuka hai.');let its=os.data().items||[],refs=its.map(i=>db.collection('products').doc(String(i.id))),snaps=[];for(let r of refs)snaps.push(await tx.get(r));snaps.forEach((s,n)=>{if(!s.exists||Number(s.data().stock)<Number(its[n].qty))throw new Error('Stock kam hai: '+its[n].name)});snaps.forEach((s,n)=>tx.update(refs[n],{stock:Number(s.data().stock)-Number(its[n].qty)}));tx.update(orderRef,{status:'Accepted'})})}catch(e){alert(e.message)}}
+async function rejectOrder(id){try{await db.collection('orders').doc(id).update({status:'Rejected'})}catch(e){alert(e.message)}}
+function renderStock(){if(!adminUser)return;el('stockList').innerHTML=products.map(p=>`<div class="line row wrap"><div><b>${safe(p.emoji)} ${safe(p.name)}</b><div class="small muted">Stock: ${p.stock} ${safe(p.unit)}</div></div><div class="row"><input id="out${p.id}" type="number" min="0" placeholder="Sold qty" style="width:90px"><button onclick="outletSale(${Number(p.id)})">Save sale</button><button class="danger" onclick="damage(${Number(p.id)})">Damage</button></div></div>`).join('')}
+async function updateProduct(p){await db.collection('products').doc(String(p.id)).set(p)}
+async function outletSale(id){let p=products.find(x=>x.id===id),n=Number(el('out'+id).value);if(!Number.isFinite(n)||n<=0||n>p.stock)return alert('Sahi quantity daalein.');try{await updateProduct({...p,stock:p.stock-n})}catch(e){alert(e.message)}}
+async function damage(id){let p=products.find(x=>x.id===id),n=Number(prompt('Kitna damaged/expired stock?'));if(!Number.isFinite(n)||n<=0||n>p.stock)return;try{await updateProduct({...p,stock:p.stock-n})}catch(e){alert(e.message)}}
+async function addProduct(){let name=el('newName').value.trim(),price=Number(el('newPrice').value),stock=Number(el('newStock').value);if(!name||el('newPrice').value===''||price<0||el('newStock').value===''||stock<0||!Number.isFinite(price)||!Number.isFinite(stock))return alert('Product details sahi bharein.');let p={id:Date.now(),name,cat:el('newCat').value,price,stock,unit:el('newUnit').value,emoji:el('newEmoji').value||'🛍️'};try{await updateProduct(p);el('newName').value='';el('newPrice').value='';el('newStock').value='';alert('Product save ho gaya!')}catch(e){alert(e.message)}}
+function renderReports(){if(!adminUser)return;let accepted=orders.filter(o=>o.status==='Accepted'),sales=accepted.reduce((s,o)=>s+Number(o.subtotal||0),0),charges=accepted.reduce((s,o)=>s+Number(o.charge||0),0);el('reportData').innerHTML=`<div class="row line"><span>Accepted orders</span><b>${accepted.length}</b></div><div class="row line"><span>Product sales</span><b>₹${sales.toFixed(2)}</b></div><div class="row line"><span>Delivery collected</span><b>₹${charges.toFixed(2)}</b></div><div class="row line"><span>Total collected (recorded)</span><b>₹${(sales+charges).toFixed(2)}</b></div>`}
+function adminTab(t,b){['orders','stock','add','reports'].forEach(x=>el('admin'+x[0].toUpperCase()+x.slice(1)).classList.toggle('hidden',x!==t));document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active');if(t==='orders')renderOrders();if(t==='stock')renderStock();if(t==='reports')renderReports()}
+renderProducts();countCart();
+</script>
+</body></html>
